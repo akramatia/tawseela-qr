@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>توصيلة - رابط الاختبار</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #047857 0%, #10b981 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        h1 {
+            color: #047857;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #6b7280;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+        .qr-container {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+        }
+        .qr-code {
+            width: 250px;
+            height: 250px;
+            margin: 0 auto;
+        }
+        .link-box {
+            background: #f3f4f6;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            word-break: break-all;
+            font-family: monospace;
+            font-size: 12px;
+            color: #374151;
+        }
+        .btn {
+            display: inline-block;
+            background: #047857;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            margin: 10px;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            background: #065f46;
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: #10b981;
+        }
+        .btn-secondary:hover {
+            background: #059669;
+        }
+        .steps {
+            text-align: right;
+            margin-top: 30px;
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 12px;
+        }
+        .steps h3 {
+            color: #047857;
+            margin-bottom: 15px;
+        }
+        .steps ol {
+            padding-right: 20px;
+        }
+        .steps li {
+            margin-bottom: 10px;
+            color: #374151;
+            line-height: 1.6;
+        }
+        .badge {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚗 توصيلة</h1>
+        <p class="subtitle">تطبيق خدمات النقل والتوصيل</p>
+        <div class="badge">✅ جاهز للاختبار</div>
+        
+        <div class="qr-container">
+            <div class="qr-code" id="qrcode"></div>
+        </div>
+        
+        <div class="link-box" id="expo-link">
+            exp://u.expo.dev/0e24adf9-f68d-416f-89f5-47681676be64?channel-name=production&runtime-version=1.0.0
+        </div>
+        
+        <a href="exp://u.expo.dev/0e24adf9-f68d-416f-89f5-47681676be64?channel-name=production&runtime-version=1.0.0" class="btn">
+            📱 فتح في Expo Go
+        </a>
+        
+        <button onclick="copyLink()" class="btn btn-secondary">
+            📋 نسخ الرابط
+        </button>
+        
+        <div class="steps">
+            <h3>📖 طريقة الاستخدام:</h3>
+            <ol>
+                <li>حمّل تطبيق <strong>Expo Go</strong> من متجر التطبيقات</li>
+                <li>افتح التطبيق واضغط على <strong>"Scan QR code"</strong></li>
+                <li>امسح الكود أعلاه أو اضغط على زر "فتح في Expo Go"</li>
+                <li>سيتم تحميل التطبيق وفتحه تلقائياً</li>
+            </ol>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script>
+        // Generate QR Code
+        const link = document.getElementById('expo-link').textContent.trim();
+        new QRCode(document.getElementById('qrcode'), {
+            text: link,
+            width: 250,
+            height: 250,
+            colorDark: '#047857',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.H
+        });
+        
+        // Copy link function
+        function copyLink() {
+            navigator.clipboard.writeText(link).then(() => {
+                alert('✅ تم نسخ الرابط!');
+            });
+        }
+    </script>
+</body>
+</html>
